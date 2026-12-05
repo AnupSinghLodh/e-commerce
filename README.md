@@ -4,23 +4,32 @@ A modern React e-commerce storefront for stationery products such as notebooks, 
 
 ## Features
 
-- Stationery catalog with product photography.
-- Category filters, search, max price range, in-stock toggle, and sorting.
-- Wishlist state saved in the browser.
-- Cart drawer with quantity controls and localStorage persistence.
-- Promo code flow with `STUDY10`.
-- Delivery calculation and checkout-ready order summary.
-- Responsive layout for desktop, tablet, and mobile screens.
-- Scroll reveal animations, floating hero visuals, product hover transitions, and reduced-motion support.
+- **Instant search** in the header with live suggestions, highlighted matches, and keyboard navigation (↑ ↓ Enter Esc).
+- **Smart filtering**: categories with counts, price ceiling, minimum rating, in-stock toggle, removable filter chips, five sort orders, and grid/list views with animated re-layout.
+- **Quick view** modal with quantity picker, stock warnings, and "pairs well with" recommendations.
+- **Compare** up to three products side by side, with the best price and rating highlighted.
+- **Cart drawer** with a free-delivery progress bar, quick add-ons, save-for-later, undoable removals, and promo codes (`STUDY10`, `BUNDLE15` above ₹1,500, `FREESHIP`).
+- **Multi-step checkout**: validated address form, standard or express delivery, pay-on-delivery options, review, and an animated confirmation. No payment is taken.
+- **Order history** with a demo tracking timeline (Placed → Packed → Shipped → Delivered).
+- **Wishlist**, **recently viewed** strip, and toasts with actions.
+- **Dark mode** that follows the system setting and can be toggled.
+- **Motion**: fly-to-cart animation, floating hero cards, rotating headline, live offer countdown, skeleton loaders, and spring-animated drawers and modals, all respecting reduced-motion settings.
+- Cart, wishlist, compare, recently viewed, orders, and theme persist in localStorage.
 
 ## Tech Stack
 
-- React
-- TypeScript
+- React 19 + TypeScript
 - Vite
-- CSS3
-- Node.js API proxy
-- Browser localStorage
+- Motion (animations)
+- CSS3 with light and dark design tokens
+- Vitest + Testing Library
+- Optional Node.js Flipkart affiliate API proxy (development only)
+
+## Tests
+
+```bash
+npm test
+```
 
 ## Run Locally
 
@@ -110,7 +119,7 @@ FLIPKART_AFFILIATE_TOKEN=your_affiliate_api_token
 FLIPKART_PROXY_PORT=8787
 ```
 
-These credentials stay on the backend and are never exposed to React. If credentials are missing or the proxy is not running, the app falls back to `public/data/products.json`, then the local stationery catalog.
+These credentials stay on the backend and are never exposed to React. If credentials are missing or the proxy is not running, the app uses the curated catalog in `src/data/catalog.ts`. Production builds always use the curated catalog.
 
 ## Pasted Flipkart HTML Import
 
